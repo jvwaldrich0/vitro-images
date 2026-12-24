@@ -474,6 +474,7 @@ int run(int argc, char *argv[])
 {
     prctl(PR_SET_PDEATHSIG, SIGKILL);
     // a broken file isn't a crash to report, and none may eat all of the memory
+    prctl(PR_SET_DUMPABLE, 0); // the limit of 1 can't be set where the session allows 0, and 0 still reports
     const rlimit none{1, 1};
     setrlimit(RLIMIT_CORE, &none);
     const qint64 memory = qint64(sysconf(_SC_PHYS_PAGES)) * sysconf(_SC_PAGESIZE);
