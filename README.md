@@ -105,7 +105,7 @@ It installs for your user only, in `~/.local`. **Your default image viewer stays
 Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12.
 
 - Tested on X11 and on Wayland (KWin), in virtual screens, with software rendering and with OpenGL on the processor.
-- Broken files: 3,800 damaged images of 38 kinds were opened, and none reached the window.
+- Broken files: 950 damaged images of 38 formats were read in four ways each, and none took the app down.
 - **RAW was tried only with a DNG made for the test**, not with the files of real cameras.
 - Not tried: a real touchpad and pinch, a real mouse wheel on Wayland, a real graphics card, more than one screen, screens in HDR, folders on the network.
 
