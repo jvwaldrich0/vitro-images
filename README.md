@@ -53,6 +53,10 @@ Vitro Images draws the image on the processor, so it is as smooth without a grap
 - Thumbnails are the ones that Dolphin and Gwenview use too.
 - Colors are converted to sRGB. The profile of your screen isn't used.
 
+### Dynamic Island
+
+[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) opens an image from the alert of its download, or of a screenshot that was just saved. That is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/51), not in a release yet.
+
 ## Not here
 
 Drawing and writing on images, filters, light and color changes, resizing, red eyes, tags and ratings, albums, importing from a camera, printing, comparing side by side, and video. Gwenview, digiKam or Krita have these.
