@@ -2,6 +2,7 @@
 #pragma once
 
 #include "folder.h"
+#include "plasma.h"
 #include "pool.h"
 #include "recipe.h"
 
@@ -94,6 +95,8 @@ public:
 
     Q_INVOKABLE void trash(const QString &path);
     Q_INVOKABLE void untrash();
+    Q_INVOKABLE void setWallpaper(); // of the desktop, on every screen
+    Q_INVOKABLE void unsetWallpaper(); // the one before comes back
     Q_INVOKABLE void copy();
     Q_INVOKABLE void copyPath();
     Q_INVOKABLE QVariantList programs(); // that open this image
@@ -115,8 +118,10 @@ Q_SIGNALS:
     void saved(const QString &name, bool copy);
     void trashed(const QString &name);
     void restored(const QString &path);
+    void wallpaperSet(const QString &name);
+    void wallpaperUnset();
     void copied();
-    void failed(const QString &what); // unwritable, exists, changed, metadata, trash, restore, or as in wrong
+    void failed(const QString &what); // unwritable, exists, changed, metadata, trash, restore, copy, wallpaper, or as in wrong
 
 private:
     struct Entry {
@@ -139,6 +144,7 @@ private:
     void play();
     void frame();
     void askInfo();
+    void hang(const QString &file, const QString &name);
     void whenFull(std::function<void(const QList<QImage> &)> then);
     qint64 most() const;
 
@@ -159,4 +165,6 @@ private:
     struct {
         QString from, to;
     } m_trash;
+    QList<Plasma::Wallpaper> m_wallpapers; // the ones before, for each screen
+    bool m_hanging = false;
 };

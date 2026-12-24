@@ -15,6 +15,7 @@
 #include <QMimeData>
 #include <QMimeDatabase>
 #include <QPointer>
+#include <QStandardPaths>
 #include <QThreadPool>
 
 using namespace Qt::StringLiterals;
@@ -584,6 +585,67 @@ void Viewer::untrash()
     Q_EMIT restored(from);
 }
 
+void Viewer::setWallpaper()
+{
+    if (m_hanging || !ready())
+        return;
+    if (!QFileInfo(m_path).isReadable()) {
+        Q_EMIT failed(QFileInfo::exists(m_path) ? u"unreadable"_s : u"missing"_s);
+        return;
+    }
+    m_hanging = true;
+    const QVariantMap about = m_entries.value(m_path).about;
+    // Plasma reads what Qt reads, but takes every color for sRGB, and would read a RAW again at each start
+    static const QStringList kinds{u"jpeg"_s, u"png"_s, u"webp"_s, u"gif"_s, u"svg"_s, u"svgz"_s, u"avif"_s, u"heif"_s, u"heic"_s, u"jxl"_s};
+    if (!changed() && kinds.contains(about[u"format"_s].toString())) {
+        hang(m_path, name());
+        return;
+    }
+    // shortcut: the copies are never deleted, because another activity may show one; when they take too much room, ask Plasma for all of them
+    const QString to = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/vitro-images/wallpapers/"_s + QDateTime::currentDateTime().toString(u"yyyyMMdd-HHmmsszzz"_s) + (about[u"alpha"_s].toBool() ? u".png"_s : u".jpg"_s);
+    const Recipe recipe = this->recipe();
+    m_pool.ask({{u"op"_s, u"wallpaper"_s}, {u"path"_s, m_path}, {u"to"_s, to}, {u"crop"_s, recipe.crop}, {u"flip"_s, recipe.flip}, {u"turn"_s, recipe.turn}, {u"box"_s, about[u"vector"_s].toBool() ? m_box : QSize()}, {u"most"_s, most()}}, Pool::Now, [this, to, name = name()](const QVariantMap &about, const QList<QImage> &) {
+        if (const QString wrong = about[u"wrong"_s].toString(); wrong.isEmpty()) {
+            hang(to, name);
+        } else {
+            m_hanging = false;
+            Q_EMIT failed(wrong);
+        }
+    });
+}
+
+void Viewer::hang(const QString &file, const QString &name)
+{
+    QThreadPool::globalInstance()->start([self = QPointer(this), file, name] {
+        QList<Plasma::Wallpaper> before;
+        const bool done = Plasma::setWallpaper(QUrl::fromLocalFile(file), before);
+        QMetaObject::invokeMethod(qApp, [self, name, before, done] {
+            if (!self)
+                return;
+            self->m_hanging = false;
+            if (done)
+                self->m_wallpapers = before;
+            done ? Q_EMIT self->wallpaperSet(name) : Q_EMIT self->failed(u"wallpaper"_s);
+        });
+    });
+}
+
+void Viewer::unsetWallpaper()
+{
+    if (m_hanging || m_wallpapers.isEmpty())
+        return;
+    m_hanging = true;
+    QThreadPool::globalInstance()->start([self = QPointer(this), before = std::exchange(m_wallpapers, {})] {
+        const bool done = Plasma::restore(before);
+        QMetaObject::invokeMethod(qApp, [self, done] {
+            if (!self)
+                return;
+            self->m_hanging = false;
+            done ? Q_EMIT self->wallpaperUnset() : Q_EMIT self->failed(u"wallpaper"_s);
+        });
+    });
+}
+
 void Viewer::whenFull(std::function<void(const QList<QImage> &)> then)
 {
     const Shown now = shown();
@@ -606,12 +668,7 @@ void Viewer::copy()
     whenFull([this, recipe = recipe(), url = url()](const QList<QImage> &levels) {
         // made beforehand and in another thread: the clipboard history asks for it at once
         QThreadPool::globalInstance()->start([self = QPointer(this), recipe, url, image = levels.first()]() mutable {
-            if (recipe.cropped())
-                image = image.copy(recipe.pixels(image.size()));
-            if (recipe.flip)
-                image.flip(Qt::Horizontal);
-            if (recipe.turn)
-                image = image.transformed(QTransform().rotate(90 * recipe.turn));
+            image = recipe.done(image);
             QByteArray png;
             QBuffer buffer(&png);
             image.save(&buffer, "png", 90); // little compression, it is quick

@@ -196,274 +196,300 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="50"/>
+        <location filename="../qml/Main.qml" line="52"/>
         <source>The file isn&apos;t there any more.</source>
         <translation>El archivo ya no está.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="50"/>
+        <location filename="../qml/Main.qml" line="52"/>
         <source>The file can&apos;t be read.</source>
         <translation>No se puede leer el archivo.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="50"/>
+        <location filename="../qml/Main.qml" line="52"/>
         <source>This isn&apos;t an image that can be shown.</source>
         <translation>Esto no es una imagen que se pueda mostrar.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="51"/>
+        <location filename="../qml/Main.qml" line="53"/>
         <source>The image is broken.</source>
         <translation>La imagen está dañada.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="51"/>
+        <location filename="../qml/Main.qml" line="53"/>
         <source>The image took too long, so it was given up.</source>
         <translation>La imagen tardaba demasiado, así que se ha dejado de abrir.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="51"/>
+        <location filename="../qml/Main.qml" line="53"/>
         <source>The image needs more memory than there is.</source>
         <translation>La imagen necesita más memoria de la que hay.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="52"/>
+        <location filename="../qml/Main.qml" line="54"/>
         <source>It couldn&apos;t be saved here. The original is as it was.</source>
         <translation>No se ha podido guardar aquí. El original está como estaba.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="52"/>
+        <location filename="../qml/Main.qml" line="54"/>
         <source>There is a file with this name already.</source>
         <translation>Ya hay un archivo con este nombre.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="53"/>
+        <location filename="../qml/Main.qml" line="55"/>
         <source>Another program changed the file, so nothing was saved. It was opened again.</source>
         <translation>Otro programa ha cambiado el archivo, así que no se ha guardado nada. Se ha vuelto a abrir.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="53"/>
+        <location filename="../qml/Main.qml" line="55"/>
         <source>Its camera data can&apos;t be kept, so nothing was saved. Save a copy in another format.</source>
         <translation>No se pueden conservar los datos de la cámara, así que no se ha guardado nada. Guarda una copia en otro formato.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="54"/>
+        <location filename="../qml/Main.qml" line="56"/>
         <source>It couldn&apos;t be moved to the trash.</source>
         <translation>No se ha podido mover a la papelera.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="54"/>
+        <location filename="../qml/Main.qml" line="56"/>
         <source>It couldn&apos;t be put back. It is still in the trash.</source>
         <translation>No se ha podido devolver. Sigue en la papelera.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="54"/>
+        <location filename="../qml/Main.qml" line="56"/>
         <source>The program didn&apos;t start.</source>
         <translation>El programa no se ha abierto.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="83"/>
+        <location filename="../qml/Main.qml" line="86"/>
         <source>Move to the trash?</source>
         <translation>¿Mover a la papelera?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="83"/>
+        <location filename="../qml/Main.qml" line="86"/>
         <source>What you changed in this image wasn&apos;t saved, and is lost.</source>
         <translation>Lo que has cambiado en esta imagen no se ha guardado y se perderá.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="83"/>
-        <location filename="../qml/Main.qml" line="121"/>
+        <location filename="../qml/Main.qml" line="86"/>
+        <location filename="../qml/Main.qml" line="125"/>
         <source>Move to the trash</source>
         <translation>Mover a la papelera</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>Replace the original?</source>
         <translation>¿Reemplazar el original?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>%1 is written again with your changes. The camera data stays. This can&apos;t be undone.</source>
         <translation>%1 se volverá a escribir con tus cambios. Los datos de la cámara se conservan. Esto no se puede deshacer.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="93"/>
         <source>Replace</source>
         <translation>Reemplazar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="99"/>
+        <location filename="../qml/Main.qml" line="102"/>
         <source>No other program opens this kind of image.</source>
         <translation>Ningún otro programa abre este tipo de imagen.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="100"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Open with</source>
         <translation>Abrir con</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Date</source>
         <translation>Fecha</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Size</source>
         <translation>Tamaño</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="106"/>
         <source>Kind</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="150"/>
         <source>%1 is back in the folder</source>
         <translation>%1 ha vuelto a la carpeta</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="107"/>
         <source>Order</source>
         <translation>Orden</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="57"/>
+        <source>The copy for the desktop couldn&apos;t be written. The wallpaper is as it was.</source>
+        <translation>No se pudo guardar la copia para el escritorio. El fondo de pantalla está como estaba.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="57"/>
+        <source>Plasma didn&apos;t change the wallpaper.</source>
+        <translation>Plasma no cambió el fondo de pantalla.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="107"/>
         <source>Normal order</source>
         <translation>Orden normal</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="104"/>
+        <location filename="../qml/Main.qml" line="107"/>
         <source>Reverse order</source>
         <translation>Orden inverso</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="109"/>
+        <location filename="../qml/Main.qml" line="112"/>
         <source>Copy</source>
         <translation>Copiar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="110"/>
+        <location filename="../qml/Main.qml" line="113"/>
         <source>Copy the path</source>
         <translation>Copiar la ruta</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="110"/>
-        <location filename="../qml/Main.qml" line="199"/>
+        <location filename="../qml/Main.qml" line="113"/>
+        <location filename="../qml/Main.qml" line="205"/>
         <source>Path copied</source>
         <translation>Ruta copiada</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="111"/>
+        <location filename="../qml/Main.qml" line="114"/>
         <source>Open with…</source>
         <translation>Abrir con…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="112"/>
+        <location filename="../qml/Main.qml" line="115"/>
         <source>Show in the folder</source>
         <translation>Mostrar en la carpeta</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="113"/>
+        <location filename="../qml/Main.qml" line="116"/>
+        <source>Set as wallpaper</source>
+        <translation>Usar como fondo de pantalla</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="117"/>
         <source>Turn left</source>
         <translation>Girar a la izquierda</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="114"/>
+        <location filename="../qml/Main.qml" line="118"/>
         <source>Turn right</source>
         <translation>Girar a la derecha</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="115"/>
+        <location filename="../qml/Main.qml" line="119"/>
         <source>Mirror</source>
         <translation>Reflejar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="116"/>
+        <location filename="../qml/Main.qml" line="120"/>
         <source>Crop</source>
         <translation>Recortar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="117"/>
+        <location filename="../qml/Main.qml" line="121"/>
         <source>Save a copy…</source>
         <translation>Guardar una copia…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="118"/>
+        <location filename="../qml/Main.qml" line="122"/>
         <source>Slideshow</source>
         <translation>Presentación</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="119"/>
+        <location filename="../qml/Main.qml" line="123"/>
         <source>Hide the strip</source>
         <translation>Ocultar la tira</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="119"/>
+        <location filename="../qml/Main.qml" line="123"/>
         <source>Show the strip</source>
         <translation>Mostrar la tira</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="120"/>
+        <location filename="../qml/Main.qml" line="124"/>
         <source>Preferences</source>
         <translation>Preferencias</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="128"/>
+        <location filename="../qml/Main.qml" line="132"/>
         <source>Close without saving?</source>
         <translation>¿Cerrar sin guardar?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="128"/>
+        <location filename="../qml/Main.qml" line="132"/>
         <source>%1 images have changes that weren&apos;t saved.</source>
         <translation>%1 imágenes tienen cambios sin guardar.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="128"/>
+        <location filename="../qml/Main.qml" line="132"/>
         <source>One image has changes that weren&apos;t saved.</source>
         <translation>Una imagen tiene cambios sin guardar.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="128"/>
+        <location filename="../qml/Main.qml" line="132"/>
         <source>Close</source>
         <translation>Cerrar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="144"/>
+        <location filename="../qml/Main.qml" line="148"/>
         <source>Saved as %1</source>
         <translation>Guardado como %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="144"/>
+        <location filename="../qml/Main.qml" line="148"/>
         <source>%1 was replaced</source>
         <translation>%1 se ha reemplazado</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="145"/>
+        <location filename="../qml/Main.qml" line="149"/>
         <source>%1 is in the trash</source>
         <translation>%1 está en la papelera</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="145"/>
+        <location filename="../qml/Main.qml" line="149"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>Undo</source>
         <translation>Deshacer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="147"/>
+        <location filename="../qml/Main.qml" line="151"/>
+        <source>%1 is the wallpaper</source>
+        <translation>%1 es el fondo de pantalla</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="152"/>
+        <source>The wallpaper from before is back</source>
+        <translation>Ha vuelto el fondo de pantalla anterior</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="153"/>
         <source>Image copied</source>
         <translation>Imagen copiada</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="162"/>
+        <location filename="../qml/Main.qml" line="168"/>
         <source>Open an image</source>
         <translation>Abrir una imagen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="163"/>
+        <location filename="../qml/Main.qml" line="169"/>
         <source>Open a folder</source>
         <translation>Abrir una carpeta</translation>
     </message>
@@ -762,17 +788,17 @@
         <translation>o elige por dónde empezar</translation>
     </message>
     <message>
-        <location filename="../qml/Start.qml" line="22"/>
+        <location filename="../qml/Start.qml" line="23"/>
         <source>Open an image…</source>
         <translation>Abrir una imagen…</translation>
     </message>
     <message>
-        <location filename="../qml/Start.qml" line="23"/>
+        <location filename="../qml/Start.qml" line="24"/>
         <source>Open a folder…</source>
         <translation>Abrir una carpeta…</translation>
     </message>
     <message>
-        <location filename="../qml/Start.qml" line="24"/>
+        <location filename="../qml/Start.qml" line="25"/>
         <source>Pictures</source>
         <translation>Imágenes</translation>
     </message>
@@ -780,7 +806,7 @@
 <context>
     <name>Viewer</name>
     <message>
-        <location filename="../src/viewer.cpp" line="507"/>
+        <location filename="../src/viewer.cpp" line="508"/>
         <source>edited</source>
         <comment>end of the name of a copy</comment>
         <translation>editada</translation>

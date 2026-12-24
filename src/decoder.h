@@ -22,6 +22,8 @@ QVariantMap info(const QString &path);
 Picture thumbnail(const QString &path, int side, const QString &cache);
 // What went wrong, or nothing. "seen" is the time of the original when it was opened.
 QString save(const QString &from, const QString &to, const Recipe &recipe, qint64 seen);
+// A copy for the desktop: as it is seen in the window, in a new file "to" (.jpg or .png). What went wrong, or nothing.
+QString wallpaper(const QString &from, const QString &to, const Recipe &recipe, QSize box, qint64 most);
 
 // The frames of an image that moves, one after the other, without an end.
 class Movie

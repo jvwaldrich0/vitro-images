@@ -25,6 +25,7 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Shot](
 - **Crop, turn and mirror**, with undo. Save a copy, or replace the original after a question.
 - **Details**: size, colors, date, camera, lens, exposure.
 - **Copy, open with, drag to another app, trash with undo.**
+- **Set as wallpaper**, on every screen, with undo.
 - **Any width**: a narrow window has everything too.
 
 ## How light
@@ -51,6 +52,7 @@ Vitro Images draws the image on the processor, so it is as smooth without a grap
 - Images close to the open one are kept in at most 256 MB. The full pixels are loaded only when you zoom in.
 - When memory is short, a huge image is shown smaller than it is, and the window says so.
 - Thumbnails are the ones that Dolphin and Gwenview use too.
+- The wallpaper is the file itself, so it has to stay where it is. A kind that Plasma may show with wrong colors or read slowly (RAW, OpenEXR, PSD, TIFF and others), or an image with changes that weren't saved, gets a copy in `~/.local/share/vitro-images/wallpapers`. The copies are never deleted for you. The lock screen isn't changed.
 - Colors are converted to sRGB. The profile of your screen isn't used.
 
 ### Dynamic Island
@@ -107,7 +109,8 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12.
 - Tested on X11 and on Wayland (KWin), in virtual screens, with software rendering and with OpenGL on the processor.
 - Broken files: 950 damaged images of 38 formats were read in four ways each, and none took the app down.
 - **RAW was tried only with a DNG made for the test**, not with the files of real cameras.
-- Not tried: a real touchpad and pinch, a real mouse wheel on Wayland, a real graphics card, more than one screen, screens in HDR, folders on the network.
+- The wallpaper was tried with a real Plasma 6.7, on X11 and with two screens on Wayland, in virtual screens. Not tried: more than one activity, and undo back to a slideshow of wallpapers.
+- Not tried: a real touchpad and pinch, a real mouse wheel on Wayland, a real graphics card, the window on more than one screen, screens in HDR, folders on the network.
 
 The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. The tests make their own images: `cmake --build build --target tst_images && ctest --test-dir build`.
 

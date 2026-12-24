@@ -9,7 +9,7 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
-find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg LinguistTools)
+find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg DBus LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
 find_package(KF6WindowSystem REQUIRED)
 find_package(KF6Service REQUIRED)
@@ -20,8 +20,8 @@ qt_standard_project_setup(REQUIRES 6.9 I18N_TRANSLATED_LANGUAGES pt es)
 
 file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
-set(CORE src/recipe.h src/apng.h src/apng.cpp src/decoder.h src/decoder.cpp src/pool.h src/pool.cpp src/folder.h src/folder.cpp src/viewer.h src/viewer.cpp src/canvas.h src/canvas.cpp)
-set(LIBS Qt6::Quick Qt6::Svg KF6::WindowSystem KF6::Service KF6::KIOGui Exiv2::exiv2lib)
+set(CORE src/recipe.h src/apng.h src/apng.cpp src/decoder.h src/decoder.cpp src/pool.h src/pool.cpp src/folder.h src/folder.cpp src/plasma.h src/plasma.cpp src/viewer.h src/viewer.cpp src/canvas.h src/canvas.cpp)
+set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus KF6::WindowSystem KF6::Service KF6::KIOGui Exiv2::exiv2lib)
 
 qt_add_executable(vitro-images src/main.cpp)
 qt_add_qml_module(vitro-images URI VitroImages

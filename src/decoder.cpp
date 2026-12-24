@@ -325,12 +325,7 @@ QString save(const QString &from, const QString &to, const Recipe &recipe, qint6
             QImage image = reader.read();
             if (image.isNull())
                 return wrong(reader);
-            if (recipe.cropped())
-                image = image.copy(recipe.pixels(image.size()));
-            if (recipe.flip)
-                image.flip(Qt::Horizontal);
-            if (recipe.turn)
-                image = image.transformed(QTransform().rotate(90 * recipe.turn));
+            image = recipe.done(image);
             if (format == "jpeg" && image.hasAlphaChannel()) {
                 QImage paper(image.size(), QImage::Format_RGB32);
                 paper.fill(Qt::white);
@@ -358,6 +353,19 @@ QString save(const QString &from, const QString &to, const Recipe &recipe, qint6
     if (!file.open(QFile::WriteOnly) || file.write(bytes) != bytes.size() || !file.commit())
         return u"unwritable"_s;
     return {};
+}
+
+QString wallpaper(const QString &from, const QString &to, const Recipe &recipe, QSize box, qint64 most)
+{
+    const Picture picture = load(from, box, most);
+    if (picture.image.isNull())
+        return picture.about[u"wrong"_s].toString();
+    QSaveFile file(to);
+    if (!QDir().mkpath(QFileInfo(to).path()) || !file.open(QFile::WriteOnly))
+        return u"copy"_s;
+    QImageWriter writer(&file, QFileInfo(to).suffix() == "jpg"_L1 ? "jpeg" : "png");
+    writer.setQuality(writer.format() == "jpeg" ? 95 : -1);
+    return writer.write(recipe.done(picture.image)) && file.commit() ? QString() : u"copy"_s;
 }
 
 // Movies
@@ -427,6 +435,8 @@ static QVariantMap answer(const QVariantMap &job, QList<QImage> &images)
         return info(path);
     if (op == "save"_L1)
         return {{u"wrong"_s, save(path, job[u"to"_s].toString(), {job[u"crop"_s].toRectF(), job[u"flip"_s].toBool(), job[u"turn"_s].toInt()}, job[u"seen"_s].toLongLong())}};
+    if (op == "wallpaper"_L1)
+        return {{u"wrong"_s, wallpaper(path, job[u"to"_s].toString(), {job[u"crop"_s].toRectF(), job[u"flip"_s].toBool(), job[u"turn"_s].toInt()}, job[u"box"_s].toSize(), job[u"most"_s].toLongLong())}};
     if (op == "frame"_L1) {
         if (path != playing || job[u"first"_s].toBool()) {
             movie = Movie::open(path);

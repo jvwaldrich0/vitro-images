@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include <QImage>
 #include <QMetaType>
 #include <QRectF>
 #include <QSizeF>
@@ -47,6 +48,15 @@ struct Recipe {
         const QRect all(QPoint(), upright);
         const int left = qRound(crop.left() * upright.width()), top = qRound(crop.top() * upright.height());
         return QRect(left, top, qMax(1, qRound(crop.right() * upright.width()) - left), qMax(1, qRound(crop.bottom() * upright.height()) - top)) & all;
+    }
+
+    QImage done(QImage image) const
+    {
+        if (cropped())
+            image = image.copy(pixels(image.size()));
+        if (flip)
+            image.flip(Qt::Horizontal);
+        return turn ? image.transformed(QTransform().rotate(90 * turn)) : image;
     }
 
     // The orientation tag of the camera data, 1 to 8, that shows the same as "tag" and then this.

@@ -53,7 +53,8 @@ Window {
             broken: qsTr("The image is broken."), slow: qsTr("The image took too long, so it was given up."), memory: qsTr("The image needs more memory than there is."),
             unwritable: qsTr("It couldn't be saved here. The original is as it was."), exists: qsTr("There is a file with this name already."),
             changed: qsTr("Another program changed the file, so nothing was saved. It was opened again."), metadata: qsTr("Its camera data can't be kept, so nothing was saved. Save a copy in another format."),
-            trash: qsTr("It couldn't be moved to the trash."), restore: qsTr("It couldn't be put back. It is still in the trash."), program: qsTr("The program didn't start.")
+            trash: qsTr("It couldn't be moved to the trash."), restore: qsTr("It couldn't be put back. It is still in the trash."), program: qsTr("The program didn't start."),
+            copy: qsTr("The copy for the desktop couldn't be written. The wallpaper is as it was."), wallpaper: qsTr("Plasma didn't change the wallpaper.")
         };
         return all[what] ?? all.broken;
     }
@@ -112,6 +113,7 @@ Window {
             { name: qsTr("Copy the path"), symbol: "Ctrl+Shift+C", glyph: "link", act: () => { viewer.copyPath(); note.show(qsTr("Path copied")); } },
             { name: qsTr("Open with…"), symbol: "Ctrl+E", glyph: "open-in-new", act: () => Qt.callLater(() => openWith(at)) },
             { name: qsTr("Show in the folder"), glyph: "folder-open", act: () => viewer.reveal() },
+            { name: qsTr("Set as wallpaper"), glyph: "wallpaper", off: !has, act: () => viewer.setWallpaper() },
             { name: qsTr("Turn left"), symbol: "L", glyph: "rotate-left", off: !has, line: true, act: () => viewer.turn(-1) },
             { name: qsTr("Turn right"), symbol: "R", glyph: "rotate-right", off: !has, act: () => viewer.turn(1) },
             { name: qsTr("Mirror"), symbol: "H", glyph: "flip", off: !has, act: () => viewer.mirror(false) },
@@ -146,6 +148,8 @@ Window {
         function onSaved(name, copy) { note.show(copy ? qsTr("Saved as %1").arg(name) : qsTr("%1 was replaced").arg(name)); }
         function onTrashed(name) { note.show(qsTr("%1 is in the trash").arg(name), "delete", qsTr("Undo"), () => window.viewer.untrash()); }
         function onRestored(path) { note.show(qsTr("%1 is back in the folder").arg(path.split("/").pop())); }
+        function onWallpaperSet(name) { note.show(qsTr("%1 is the wallpaper").arg(name), "wallpaper", qsTr("Undo"), () => window.viewer.unsetWallpaper()); }
+        function onWallpaperUnset() { note.show(qsTr("The wallpaper from before is back")); }
         function onCopied() { note.show(qsTr("Image copied")); }
     }
     Timer { // the next one waits until this one is seen

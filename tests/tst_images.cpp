@@ -8,10 +8,12 @@
 #include <QBuffer>
 #include <QClipboard>
 #include <QColorSpace>
+#include <QDBusConnection>
 #include <QCryptographicHash>
 #include <QImageReader>
 #include <QImageWriter>
 #include <QMimeData>
+#include <QProcess>
 #include <QQuickWindow>
 #include <QRandomGenerator>
 #include <QSignalSpy>
@@ -44,6 +46,35 @@ static QString letters(const QImage &image) // of the four corners, clockwise fr
     }
     return all;
 }
+
+// What plasmashell does on the session bus, on a bus of these tests. As the real one, it never tells that something is wrong.
+class FakePlasma : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.kde.PlasmaShell")
+public:
+    QList<QVariantMap> screens; // what is set in each
+    int deaf = -1; // this screen takes nothing
+    int calls = 0;
+    QDBusConnection bus = QDBusConnection::connectToBus(QString::fromLocal8Bit(qgetenv("DBUS_SESSION_BUS_ADDRESS")), u"plasma"_s);
+    bool start() { return bus.registerObject(u"/PlasmaShell"_s, this, QDBusConnection::ExportAllSlots) && bus.registerService(u"org.kde.plasmashell"_s); }
+    ~FakePlasma() override
+    {
+        bus.unregisterService(u"org.kde.plasmashell"_s);
+        bus.unregisterObject(u"/PlasmaShell"_s);
+    }
+    QString image(int screen) const { return screens[screen][u"Image"_s].toString(); }
+public Q_SLOTS:
+    QVariantMap wallpaper(uint screen) { return screens.value(screen); }
+    void setWallpaper(const QString &plugin, const QVariantMap &values, uint screen)
+    {
+        ++calls;
+        if (int(screen) == deaf || screen >= screens.size())
+            return;
+        screens[screen][u"wallpaperPlugin"_s] = plugin;
+        screens[screen].insert(values);
+    }
+};
 
 static QByteArray bytes(const QString &path)
 {
@@ -523,6 +554,92 @@ private Q_SLOTS:
             QCOMPARE(QDir(dir).entryList(QDir::Files).size(), 0);
     }
 
+    void wallpaper()
+    {
+        qputenv("XDG_DATA_HOME", at(u"data"_s).toUtf8());
+        const QString path = at(u"it's \"é\" #1 100%25 ?.png"_s), copies = at(u"data/vitro-images/wallpapers"_s);
+        QVERIFY(corners().save(path));
+        Viewer viewer;
+        viewer.openPath(path);
+        QTRY_VERIFY(viewer.ready());
+        QSignalSpy set(&viewer, &Viewer::wallpaperSet), unset(&viewer, &Viewer::wallpaperUnset), failed(&viewer, &Viewer::failed);
+        viewer.setWallpaper(); // there is no Plasma
+        QTRY_COMPARE(failed.count(), 1);
+        QCOMPARE(failed.last().first(), u"wallpaper"_s);
+
+        FakePlasma plasma;
+        QVERIFY(plasma.start());
+        const QList<QVariantMap> before{{{u"wallpaperPlugin"_s, u"org.kde.image"_s}, {u"Image"_s, u"file:///old%20one.jpg"_s}, {u"FillMode"_s, 1}}, {{u"wallpaperPlugin"_s, u"org.kde.color"_s}, {u"Color"_s, 7u}}};
+        plasma.screens = before;
+        viewer.setWallpaper();
+        viewer.setWallpaper(); // twice in a row is once
+        QTRY_COMPARE(set.count(), 1);
+        QCOMPARE(set.last().first(), viewer.name());
+        QCOMPARE(plasma.calls, 2);
+        for (int screen : {0, 1}) {
+            QCOMPARE(QUrl(plasma.image(screen), QUrl::StrictMode).toLocalFile(), path); // the file itself
+            QCOMPARE(plasma.screens[screen][u"wallpaperPlugin"_s], u"org.kde.image"_s);
+        }
+        QCOMPARE(plasma.screens[0][u"FillMode"_s], 1);
+        viewer.unsetWallpaper();
+        QTRY_COMPARE(unset.count(), 1);
+        QCOMPARE(plasma.screens[0], before[0]);
+        QCOMPARE(plasma.screens[1][u"wallpaperPlugin"_s], u"org.kde.color"_s);
+        QCOMPARE(plasma.screens[1][u"Color"_s], 7u);
+        QVERIFY(!QFile::exists(copies));
+
+        // turned and not saved: a copy as it is seen, and another one each time
+        viewer.turn(1);
+        const QString seen = letters(Decoder::load(path, {}, 1 << 20).image.transformed(QTransform().rotate(90)));
+        viewer.setWallpaper();
+        QTRY_COMPARE(set.count(), 2);
+        const QString first = QUrl(plasma.image(1)).toLocalFile();
+        QCOMPARE(QFileInfo(first).path(), copies);
+        QCOMPARE(QImage(first).size(), QSize(40, 60));
+        QCOMPARE(letters(QImage(first)), seen);
+        viewer.setWallpaper();
+        QTRY_COMPARE(set.count(), 3);
+        QVERIFY(plasma.image(1) != QUrl::fromLocalFile(first).toString());
+        QVERIFY(viewer.changed());
+
+        // one screen doesn't take it: the other one goes back, and it isn't called done
+        const QString now = plasma.image(0);
+        plasma.deaf = 1;
+        viewer.setWallpaper();
+        QTRY_COMPARE(failed.count(), 2);
+        QCOMPARE(failed.last().first(), u"wallpaper"_s);
+        QCOMPARE(plasma.image(0), now);
+        plasma.deaf = -1;
+
+        // no room for the copy, and then no file
+        const int calls = plasma.calls;
+        QVERIFY(QDir(copies).removeRecursively());
+        put(copies, "in the way");
+        viewer.setWallpaper();
+        QTRY_COMPARE(failed.count(), 3);
+        QCOMPARE(failed.last().first(), u"copy"_s);
+        QVERIFY(QFile::remove(path));
+        viewer.setWallpaper();
+        QTRY_COMPARE(failed.count(), 4);
+        QCOMPARE(failed.last().first(), u"missing"_s);
+        QCOMPARE(plasma.calls, calls);
+        QCOMPARE(set.count(), 3);
+    }
+
+    void wallpaperKinds() // colors that Plasma would show wrong, and what is seen through
+    {
+        QImage linear = corners(40, 20, QImage::Format_ARGB32);
+        linear.fill(QColor(128, 128, 128, 255));
+        linear.setColorSpace(QColorSpace::SRgbLinear);
+        QVERIFY(linear.save(at(u"a.tiff"_s)));
+        const QString to = at(u"new/a.png"_s);
+        QCOMPARE(Decoder::wallpaper(at(u"a.tiff"_s), to, {}, {}, 1 << 20), QString());
+        QVERIFY(qAbs(QImage(to).pixelColor(5, 5).red() - 188) < 3);
+        put(at(u"b.png"_s), "no image");
+        QVERIFY(!Decoder::wallpaper(at(u"b.png"_s), at(u"new/b.png"_s), {}, {}, 1 << 20).isEmpty());
+        QVERIFY(!QFile::exists(at(u"new/b.png"_s)));
+    }
+
     void moving()
     {
         put(at(u"a.png"_s), apng(QSize(20, 10), {{QRect(0, 0, 20, 10), Qt::red, 0, 0}, {QRect(0, 0, 20, 10), Qt::blue, 0, 0}}));
@@ -701,6 +818,13 @@ int main(int argc, char *argv[])
 {
     if (argc == 2 && !qstrcmp(argv[1], "--decoder"))
         return Decoder::run(argc, argv);
+    // a bus of its own, that starts nothing: no test can reach the desktop of who runs them
+    QTemporaryDir dir;
+    put(dir.filePath(u"bus.conf"_s), "<busconfig><type>session</type><listen>unix:tmpdir=/tmp</listen><policy context='default'><allow send_destination='*' eavesdrop='true'/><allow eavesdrop='true'/><allow own='*'/></policy></busconfig>");
+    QProcess bus;
+    bus.start(u"dbus-daemon"_s, {u"--config-file="_s + dir.filePath(u"bus.conf"_s), u"--nofork"_s, u"--print-address"_s});
+    qputenv("DBUS_SESSION_BUS_ADDRESS", bus.waitForReadyRead(5000) ? bus.readLine().trimmed() : "unix:path=/nowhere"_ba);
+    const auto stop = qScopeGuard([&] { bus.kill(); bus.waitForFinished(); });
     QGuiApplication app(argc, argv);
     TestImages tests;
     return QTest::qExec(&tests, argc, argv);
