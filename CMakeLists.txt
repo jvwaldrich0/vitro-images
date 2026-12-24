@@ -9,7 +9,7 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
-find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg DBus LinguistTools)
+find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg Widgets DBus LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
 find_package(KF6WindowSystem REQUIRED)
 find_package(KF6Service REQUIRED)
@@ -30,7 +30,7 @@ qt_add_qml_module(vitro-images URI VitroImages
 target_include_directories(vitro-images PRIVATE src)
 target_compile_definitions(vitro-images PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
 target_compile_options(vitro-images PRIVATE -Wall -Wextra)
-target_link_libraries(vitro-images PRIVATE ${LIBS})
+target_link_libraries(vitro-images PRIVATE ${LIBS} Qt6::Widgets)
 qt_add_resources(vitro-images "icon" PREFIX "/" BASE data FILES data/icon.svg)
 qt_add_translations(TARGETS vitro-images TS_FILES i18n/vitro-images_pt.ts i18n/vitro-images_es.ts RESOURCE_PREFIX /i18n)
 

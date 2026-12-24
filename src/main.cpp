@@ -2,9 +2,9 @@
 #include "decoder.h"
 #include "viewer.h"
 
+#include <QApplication>
 #include <QCommandLineParser>
 #include <QDir>
-#include <QGuiApplication>
 #include <QIcon>
 #include <QLocale>
 #include <QQmlApplicationEngine>
@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
     if (argc == 2 && !qstrcmp(argv[1], "--decoder"))
         return Decoder::run(argc, argv);
 
-    QGuiApplication app(argc, argv);
+    QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
     app.setOrganizationName(u"vitro-images"_s);
     app.setApplicationName(u"vitro-images"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
