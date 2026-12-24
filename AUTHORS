@@ -1,0 +1,38 @@
+Joao V. Waldrich <contact@waldrich.lu>
+
+Glyphs from Material Symbols, by Google (Apache-2.0, see LICENSES/material-symbols.txt)
+Camera data is read and written with exiv2 (GPL-2.0-or-later), used as a library.
+
+What it does, and how, was learned from using Gwenview (KDE). No code of theirs is here.
+
+The photos in docs/ are by these people, who gave them to everybody (CC0 1.0), from Wikimedia Commons:
+  Lake Kawaguchi, by DimiTalen
+    https://commons.wikimedia.org/wiki/File:Kawaguchiko_rowing_center_jetties_on_Lake_Kawaguchi,_with_Mount_Setto_in_the_background,_Fujikawaguchiko,_2016.jpg
+  Aurora, by Johannes Groll followhansi
+    https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash).jpg
+  Dunes, by Bernard Gagnon
+    https://commons.wikimedia.org/wiki/File:Khongoryn_Els_05.jpg
+  Fishing boats, by Wilfredo Rodríguez (Wilfredor)
+    https://commons.wikimedia.org/wiki/File:Juan_Griego_Sunset.jpg
+  Rio at dusk, by Wilfredo Rodríguez (Wilfredor)
+    https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_skyline_and_Sugarloaf_Mountain_at_sunset,_Brazil_3.jpg
+  Harbour light, by Jebulon
+    https://commons.wikimedia.org/wiki/File:Lighthouse,_harbor_Saint-Martin-de-R%C3%A9,_R%C3%A9_island,_Charente-Maritime,_France.jpg
+  Chania lighthouse, by Jebulon
+    https://commons.wikimedia.org/wiki/File:Lighthouse_Chania_evening_sun.jpg
+  Red lighthouse, by Bernard Gagnon
+    https://commons.wikimedia.org/wiki/File:Red_lighthouse_in_Sokcho.jpg
+  Vieste beach, by Bernard Gagnon
+    https://commons.wikimedia.org/wiki/File:Vieste_Lighthouse_03.jpg
+  Arctic fox, by Jonatan Pie (unsplash.com/@r3dmax)
+    https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg
+  Monschau, by DimiTalen
+    https://commons.wikimedia.org/wiki/File:Along_the_Rur,_autumn_in_Monschau,_2025.jpg
+  Maple, by Tsyganov Sergey
+    https://commons.wikimedia.org/wiki/File:Autumn_leaves_%D0%92%D1%81%D0%B5_%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B8_%D0%BE%D1%81%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%81%D1%82%D1%8C%D1%8F_%D0%BA%D0%BB%D0%B5%D0%BD%D0%B0_21.jpg
+  Autumn path, by Wilfredo Rodríguez (Wilfredor)
+    https://commons.wikimedia.org/wiki/File:Autumn_trees_and_path_in_Quebec_City.jpg
+  Quebec by night, by Wilfredo Rodríguez (Wilfredor)
+    https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_lit_up_at_dusk,_seen_from_L%C3%A9vis.jpg
+  Forest road, by Romzig
+    https://commons.wikimedia.org/wiki/File:Falkenstein_(November_2024).jpg
