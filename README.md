@@ -69,7 +69,7 @@ cd vitro-images
 ./install.sh
 ```
 
-It installs for your user only, in `~/.local`. **Your default image viewer stays as it is**; to change it, use "Open with" in Dolphin or the Default Applications page of System Settings. `./install.sh --remove` takes it out.
+It installs for your user only, in `~/.local`. **Your default image viewer stays as it is**; to change it, use "Open with" in Dolphin or the Default Applications page of System Settings. Kinds that Gwenview doesn't announce, such as RAW and PSD, open from the window, by dragging, or with "Open with". `./install.sh --remove` takes it out.
 
 ## Keyboard
 
