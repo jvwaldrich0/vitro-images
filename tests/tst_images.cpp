@@ -393,6 +393,22 @@ private Q_SLOTS:
         QCOMPARE(reset.count(), 0);
     }
 
+    void numbersInAnyLocale()
+    {
+        const auto restore = qScopeGuard([] { QLocale::setDefault(QLocale::system()); });
+        for (const QLocale &locale : {QLocale::c(), QLocale(u"en_US"_s), QLocale(u"pt_BR"_s)}) {
+            QLocale::setDefault(locale);
+            QList<Folder::Item> items;
+            for (const char *name : {"b10.png", "c.svg", "B2.png", "\u00e1 3.png", "A1.jpg"})
+                items.append({{}, QString::fromUtf8(name), 0, 0, {}});
+            Folder::sort(items, u"name"_s, false);
+            QStringList names;
+            for (const auto &item : std::as_const(items))
+                names += item.name;
+            QCOMPARE(names.join(u'|'), u"\u00e1 3.png|A1.jpg|B2.png|b10.png|c.svg"_s);
+        }
+    }
+
     void thumbnail()
     {
         const QString path = at(u"ação 1.jpg"_s), cache = at(u"cache"_s);

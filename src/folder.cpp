@@ -54,6 +54,8 @@ QString Folder::name() const
 void Folder::sort(QList<Item> &items, const QString &order, bool backwards)
 {
     QCollator collator;
+    if (collator.locale().language() == QLocale::C) // there it compares bytes, and 10 comes before 2
+        collator.setLocale(QLocale(QLocale::English));
     collator.setNumericMode(true);
     collator.setCaseSensitivity(Qt::CaseInsensitive);
     std::ranges::stable_sort(items, [&](const Item &a, const Item &b) {
